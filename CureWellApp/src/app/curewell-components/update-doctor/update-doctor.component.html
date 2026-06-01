@@ -1,0 +1,85 @@
+<div class="myContent">
+  <div class="container">
+
+    <form #updateDoctorForm="ngForm">
+
+      <h2 style="text-align:center">Update Doctor</h2>
+      <h6 style="text-align:center;color:dimgrey;font-size:small">
+        All fields are mandatory
+      </h6>
+
+      <table align="center">
+
+        <tr>
+          <th align="justify">
+            <label>Doctor Id</label>
+          </th>
+          <th>
+            <input type="text"
+                   id="doctorID"
+                   name="doctorId"
+                   class="form-control qkinput"
+                   [(ngModel)]="doctorId"
+                   readonly>
+          </th>
+        </tr>
+
+        <tr><td colspan="2">&nbsp;</td></tr>
+
+        <tr>
+          <th align="justify">
+            <label>Doctor Name</label>
+          </th>
+
+          <th>
+            <input type="text"
+                   id="docname"
+                   class="form-control qkinput"
+                   name="doctorname"
+                   #doctorname="ngModel"
+                   [(ngModel)]="doctorName"
+                   required>
+
+            <div *ngIf="doctorname.invalid && (doctorname.dirty || doctorname.touched)"
+                 style="color:red">
+
+              <div *ngIf="doctorname.errors?.['required']">
+                Name is required
+              </div>
+
+            </div>
+          </th>
+        </tr>
+
+        <tr><td colspan="2">&nbsp;</td></tr>
+
+        <tr>
+          <th></th>
+
+          <th>
+            <div class="form-group" style="text-align:left">
+
+              <button type="button"
+                      class="btn"
+                      [disabled]="!updateDoctorForm.valid"
+                      (click)="editDoctorDetails(doctorName)">
+
+                Update
+              </button>
+
+              &nbsp;&nbsp;
+
+              <a routerLink="/viewDoctors">
+                Cancel
+              </a>
+
+            </div>
+          </th>
+        </tr>
+
+      </table>
+
+    </form>
+
+  </div>
+</div>

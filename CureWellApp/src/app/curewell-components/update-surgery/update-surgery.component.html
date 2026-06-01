@@ -1,0 +1,145 @@
+<div class="myContent">
+  <div class="container">
+
+    <h2 align="justify" style="color:brown">Update Surgery</h2>
+
+    <form #updateSurgeryForm="ngForm">
+
+      <div class="row">
+
+        <div class="col-md-4"></div>
+
+        <div class="col-md-4">
+
+          <!-- Surgery Id -->
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Surgery Id</label>
+            </div>
+            <div class="col input-group">
+              <input type="text"
+                     name="surgeryId"
+                     class="form-control qkinput"
+                     id="surgeryID"
+                     [(ngModel)]="surgeryId"
+                     readonly>
+            </div>
+          </div>
+
+          <!-- Doctor Id -->
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Doctor Id</label>
+            </div>
+            <div class="col input-group">
+              <input type="text"
+                     name="doctorId"
+                     class="form-control qkinput"
+                     id="doctorID"
+                     [(ngModel)]="doctorId"
+                     readonly>
+            </div>
+          </div>
+
+          <!-- Surgery Date -->
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Surgery Date</label>
+            </div>
+            <div class="col input-group">
+              <input type="text"
+                     name="surgeryDate"
+                     class="form-control qkinput"
+                     id="surgeryDate"
+                     [ngModel]="surgeryDate | date:'yyyy-MM-dd'"
+                     readonly>
+            </div>
+          </div>
+
+          <!-- Start Time -->
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Start Time (24 Hours Format)</label>
+            </div>
+            <div class="col input-group">
+              <input type="number"
+                     name="starttime"
+                     class="form-control qkinput"
+                     id="starttime"
+                     [(ngModel)]="startTime"
+                     #startT="ngModel"
+                     required
+                     min="0"
+                     max="23">
+
+              <div *ngIf="startT.invalid && startT.touched"
+                   class="text-danger">
+                Enter valid start time (0-23)
+              </div>
+            </div>
+          </div>
+
+          <!-- End Time -->
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>End Time (24 Hours Format)</label>
+            </div>
+            <div class="col input-group">
+              <input type="number"
+                     name="endtime"
+                     class="form-control qkinput"
+                     id="endtime"
+                     [(ngModel)]="endTime"
+                     #endT="ngModel"
+                     required
+                     min="0"
+                     max="23">
+
+              <div *ngIf="endT.invalid && endT.touched"
+                   class="text-danger">
+                Enter valid end time (0-23)
+              </div>
+            </div>
+          </div>
+
+          <!-- Surgery Category -->
+          <div class="form-group">
+            <div class="col" style="text-align:left">
+              <label>Surgery Category</label>
+            </div>
+            <div class="col input-group">
+              <input type="text"
+                     name="surgeryCategory"
+                     class="form-control qkinput"
+                     id="surgeryCategory"
+                     [(ngModel)]="surgeryCategory"
+                     readonly>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="form-group" style="text-align:left">
+
+            <button type="button"
+                    class="btn"
+                    [disabled]="!updateSurgeryForm.valid"
+                    (click)="editSurgery(startTime,endTime)">
+              Update
+            </button>
+
+            &nbsp;&nbsp;
+
+            <a routerLink="/viewTodaySurgery">Cancel</a>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-4"></div>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>

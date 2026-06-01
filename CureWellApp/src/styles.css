@@ -1,0 +1,95 @@
+body {
+  background: #f4f7fc;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card-container {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-top: 30px;
+}
+
+.page-title {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+  .table th {
+    background: #4e73df !important;
+    color: white;
+    text-align: center;
+  }
+
+  .table td {
+    text-align: center;
+    vertical-align: middle;
+  }
+
+.btn-primary {
+  background: #4e73df;
+  border: none;
+  border-radius: 8px;
+}
+
+  .btn-primary:hover {
+    background: #2e59d9;
+  }
+
+.btn-danger {
+  border-radius: 8px;
+}
+
+.form-control {
+  border-radius: 8px;
+}
+
+.card-form {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-title {
+  color: #4e73df;
+  font-weight: 600;
+  margin-bottom: 20px;
+
+  .modern-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+
+    .modern-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+
+    .modern-btn:active {
+      transform: scale(0.98);
+    }
+
+    .modern-btn:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+}/* You can add global styles to this file, and also import other style files */
